@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235104-3680-HannaQuotientThetaSeriesConvergenceRadius",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n=0}^{\\infty}a_nx^n$ be the unique formal power series in $\\mathbb{Z}[[x]]$ with $a_0=1$ satisfying\n\n$$A\\!\\left(\\frac{x}{A(x)}\\right)=\\vartheta_3(x)=1+2\\sum_{m=1}^{\\infty}x^{m^2}.$$\n\nDetermine the radius of convergence of $A(x)$ as a complex power series. The exact value to prove is $0$.",
+          "title": "Radius of convergence of the A378580 quotient-composition series",
+          "value": "Determines the convergence radius of the integer series defined by the theta quotient composition. The registered target gives the exact radius as zero."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n=0}^{\\infty}a_nx^n$ 是 $\\mathbb{Z}[[x]]$ 中满足 $a_0=1$ 及下列方程的唯一形式幂级数。\n\n$$A\\!\\left(\\frac{x}{A(x)}\\right)=\\vartheta_3(x)=1+2\\sum_{m=1}^{\\infty}x^{m^2}.$$\n\n求 $A(x)$ 作为复幂级数的收敛半径。待证的精确值为 $0$。",
+          "title": "A378580 商替换生成函数的收敛半径",
+          "value": "确定由西塔函数商替换方程定义的整数幂级数的收敛半径。登记目标给出的精确值为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Second item in Comments of OEIS entry A378580, with the generating function specified by the entry name and the first displayed formula. 对应条目的评论栏第二条，生成函数由条目名称和公式栏第一式给出。",
+        "path": "README.md",
+        "prior_credit": "The convergence radius question is credited to Paul D. Hanna as the author of the OEIS entry. 收敛半径问题归功于条目作者 Paul D. Hanna。",
+        "revision": "fc93b2ace09b0df75b7cf9835b7769690bde21e7",
+        "sha256": "3d3c8559823a628bd7f13bde81ee19e076646432c6671cd4d196e9247fceb049"
+      },
+      "state": "preparing",
+      "target_digest": "c6418812c7a80d2d8685af137048d1469f18c167d6d7caf222fd02694fd5fe55"
+    }
+  }
 }
