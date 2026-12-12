@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n=0}^{\\infty}a_nx^n$ be the unique formal power series in $\\mathbb{Z}[[x]]$ with $a_0=1$ satisfying",
+      "id": "formal-series",
+      "lean_fragment": "  let definesSeries : PowerSeries ℤ → Prop := fun A =>\n    PowerSeries.constantCoeff A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A\\!\\left(\\frac{x}{A(x)}\\right)=\\vartheta_3(x)=1+2\\sum_{m=1}^{\\infty}x^{m^2}.$$",
+      "id": "quotient-theta-equation",
+      "lean_fragment": "  let theta : PowerSeries ℤ :=\n    PowerSeries.mk fun n =>\n      letI : Decidable (IsSquare n) := Classical.propDecidable (IsSquare n)\n      if n = 0 then 1 else if IsSquare n then 2 else 0\n  let definesSeries : PowerSeries ℤ → Prop := fun A =>\n    PowerSeries.constantCoeff A = 1 ∧\n      A.subst (PowerSeries.X * PowerSeries.invOfUnit A 1) = theta",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)=\\sum_{n=0}^{\\infty}a_nx^n$ be the unique formal power series in $\\mathbb{Z}[[x]]$ with $a_0=1$ satisfying",
+      "id": "existence-and-uniqueness",
+      "lean_fragment": "  (∃! A : PowerSeries ℤ, definesSeries A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the radius of convergence of $A(x)$ as a complex power series. The exact value to prove is $0$.",
+      "id": "convergence-radius",
+      "lean_fragment": "    ∀ A : PowerSeries ℤ, definesSeries A →\n      IsLUB {r : ℝ | 0 ≤ r ∧\n        Summable (fun n : ℕ => |((PowerSeries.coeff n A : ℤ) : ℝ)| * r ^ n)} 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fc93b2ace09b0df75b7cf9835b7769690bde21e7",
+  "reading": {
+    "en": {
+      "contribution": "The target characterizes the series by its normalized defining equation and proposes zero as its exact convergence radius. The statement includes the existence and uniqueness of the defining series.",
+      "credit": "The On-Line Encyclopedia of Integer Sequences credits Paul D. Hanna as the entry author. The second comment asks for the convergence radius and has no separate byline. The signed note by Dev D. Goyal credits the proof of the separate coefficient congruence.",
+      "motivation": "The question asks how the coefficients of the integer series defined by the quotient equation with the theta series control its convergence as a complex power series.",
+      "statement": "Let $A(x)=\\sum_{n=0}^{\\infty}a_nx^n$ be the unique formal power series in $\\mathbb{Z}[[x]]$ with $a_0=1$ satisfying\n\n$$A\\!\\left(\\frac{x}{A(x)}\\right)=\\vartheta_3(x)=1+2\\sum_{m=1}^{\\infty}x^{m^2}.$$\n\nDetermine the radius of convergence of $A(x)$ as a complex power series. The exact value to prove is $0$.",
+      "title": "Radius of convergence of the A378580 quotient-composition series"
+    },
+    "zh": {
+      "contribution": "形式化目标给出整数级数的定义方程及常数项条件，要求符合定义的级数存在且唯一，并断言其收敛半径的精确值为零。",
+      "credit": "《整数数列在线百科全书》将该条目归于 Paul D. Hanna。收敛半径问句在评论栏第二条，没有单独署名。Dev D. Goyal 的署名评论说明另一个系数同余问题已有证明。",
+      "motivation": "这个问题询问由西塔函数商替换方程定义的整数级数作为复幂级数时的收敛半径，所求半径取决于系数的绝对增长。",
+      "statement": "设 $A(x)=\\sum_{n=0}^{\\infty}a_nx^n$ 是 $\\mathbb{Z}[[x]]$ 中满足 $a_0=1$ 及下列方程的唯一形式幂级数。\n\n$$A\\!\\left(\\frac{x}{A(x)}\\right)=\\vartheta_3(x)=1+2\\sum_{m=1}^{\\infty}x^{m^2}.$$\n\n求 $A(x)$ 作为复幂级数的收敛半径。待证的精确值为 $0$。",
+      "title": "A378580 商替换生成函数的收敛半径"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235104-3680-HannaQuotientThetaSeriesConvergenceRadius",
+  "review_scope": {
+    "boundary_cases": "Theta uses coefficient one at degree zero. At radius zero the constant term survives and every positive degree term vanishes. A radius of zero excludes every strictly positive radius from the absolute summability set.",
+    "correspondence": {
+      "conclusion": "The formal target requires a unique normalized series and asserts that the supremum of its nonnegative absolute summability radii is zero.",
+      "correspondence": "The coefficientwise theta description and formal inverse give the generating function of the entry. Absolute summability of the real modulus series determines the convergence radius of its complex interpretation.",
+      "definitions": "The object is an integer formal power series with constant coefficient one. Its formal quotient is substituted into that same series, and the theta coefficients are specified at zero, positive squares and all remaining degrees.",
+      "hypotheses": "The defining equation is formal and the denominator series has constant coefficient one. Its inverse exists and the quotient has vanishing constant coefficient.",
+      "reviewer": "site-review-TmG-GrExxqDl0RMZmf5MSNTg4DiyJU8Lp5Avc6LN9pQ",
+      "scope": "The exact convergence radius is the independent question posed in the second comment. The neighboring congruence and the product substitution of the related entry have separate targets.",
+      "source_statement": "The second comment asks for the radius of convergence of the generating function defined by the entry name and the first displayed formula."
+    },
+    "dependencies": "The target uses Mathlib for coefficient functions, the formal inverse, substitution, summability and least upper bounds. The fixed upstream results support the normalized definition and the separate residue conjecture.",
+    "domains": "Coefficients are integers and degrees are natural numbers including zero. Radii are nonnegative reals and the analytic interpretation uses complex inputs.",
+    "nonvacuity": "The target requires the existence of a normalized solution. The fixed upstream generating equation and uniqueness declarations support the defining series, and the real convergence set includes radius zero.",
+    "preparer": "site-publication-fc93b2ace09b0df75b7cf9835b7769690bde21e7",
+    "reviewer": "site-review-TmG-GrExxqDl0RMZmf5MSNTg4DiyJU8Lp5Avc6LN9pQ",
+    "source_sha256": "3d3c8559823a628bd7f13bde81ee19e076646432c6671cd4d196e9247fceb049",
+    "target_digest": "c6418812c7a80d2d8685af137048d1469f18c167d6d7caf222fd02694fd5fe55"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Second item in Comments of OEIS entry A378580, with the generating function specified by the entry name and the first displayed formula. 对应条目的评论栏第二条，生成函数由条目名称和公式栏第一式给出。",
+    "path": "README.md",
+    "prior_credit": "The convergence radius question is credited to Paul D. Hanna as the author of the OEIS entry. 收敛半径问题归功于条目作者 Paul D. Hanna。",
+    "revision": "fc93b2ace09b0df75b7cf9835b7769690bde21e7",
+    "sha256": "3d3c8559823a628bd7f13bde81ee19e076646432c6671cd4d196e9247fceb049"
+  },
+  "source_digest": "3d3c8559823a628bd7f13bde81ee19e076646432c6671cd4d196e9247fceb049",
+  "sources": {
+    "README.md": {
+      "sha256": "3d3c8559823a628bd7f13bde81ee19e076646432c6671cd4d196e9247fceb049"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let theta : PowerSeries ℤ :=\n    PowerSeries.mk fun n =>\n      letI : Decidable (IsSquare n) := Classical.propDecidable (IsSquare n)\n      if n = 0 then 1 else if IsSquare n then 2 else 0\n  let definesSeries : PowerSeries ℤ → Prop := fun A =>\n    PowerSeries.constantCoeff A = 1 ∧\n      A.subst (PowerSeries.X * PowerSeries.invOfUnit A 1) = theta\n  (∃! A : PowerSeries ℤ, definesSeries A) ∧\n    ∀ A : PowerSeries ℤ, definesSeries A →\n      IsLUB {r : ℝ | 0 ≤ r ∧\n        Summable (fun n : ℕ => |((PowerSeries.coeff n A : ℤ) : ℝ)| * r ^ n)} 0\n",
+    "state": "preparing",
+    "target_digest": "c6418812c7a80d2d8685af137048d1469f18c167d6d7caf222fd02694fd5fe55"
+  },
+  "target_id": "proposition"
+}

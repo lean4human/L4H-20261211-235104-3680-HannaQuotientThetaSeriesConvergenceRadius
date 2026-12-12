@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is explicitly included. At that degree the given coefficient one gives the unit needed by formal inversion.",
+      "clause": "formal-series",
+      "conclusion": "The normalized defining predicate restricts exactly the integer formal power series with the stated constant coefficient and equation.",
+      "definitions": "The Lean type of the unknown is an integer formal power series. The coefficient map supplies the integer at each natural degree.",
+      "dependencies": "Mathlib supplies integer formal power series and the constant coefficient map. The target encodes the defining data directly.",
+      "hypotheses": "The constant coefficient is one as stated in the source manuscript and as specified by the initial coefficient of the OEIS sequence.",
+      "nonvacuity": "The frozen theorem requires a witness satisfying all the defining data. The recorded generating equation exhibits such a witness upstream.",
+      "quantifiers": "The coefficient of every natural degree belongs to the integers. The assertion includes degree zero and has infinitely many possible degrees.",
+      "scope_and_credit": "OEIS A378580 specifies the coefficient indexing and gives the constant coefficient in its initial data. Paul D. Hanna is the entry author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero follows the constant term of theta. The first positive square is one and has coefficient two, and each positive nonsquare has coefficient zero.",
+      "clause": "quotient-theta-equation",
+      "conclusion": "The theta series has degree zero coefficient one, coefficient two at every positive square degree and coefficient zero at every other degree.",
+      "definitions": "The substitution argument is the indeterminate multiplied by the formal inverse of the unknown. In this identity the outer series is the unknown.",
+      "dependencies": "Mathlib provides substitution, the unit inverse and the natural square predicate. The freeze defines the integer theta series coefficient by coefficient.",
+      "hypotheses": "Constant coefficient one makes the inverse of the unknown a formal multiplicative inverse. Multiplication by the indeterminate gives the inner series zero constant term.",
+      "nonvacuity": "The formal substitution is defined on this inner series, whose constant coefficient vanishes. Its linear coefficient is one because the inverse has constant coefficient one.",
+      "quantifiers": "A single identity in the formal series ring asserts equality at every natural degree. The theta sum ranges over every positive square.",
+      "scope_and_credit": "The quotient identity appears in the name and first formula of the OEIS entry. The later reversion formulas describe the same series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree zero normalization is part of the comparison between witnesses. The assertion of uniqueness covers every subsequent degree.",
+      "clause": "existence-and-uniqueness",
+      "conclusion": "The manuscript describes one uniquely specified series and the Lean proposition requires precisely existence together with uniqueness for that specification.",
+      "definitions": "A witness satisfies both the constant coefficient condition and the formal theta equation. Equality of witnesses is equality as formal series.",
+      "dependencies": "The fixed Trureturing declarations for the generating equation and uniqueness corroborate this obligation. The frozen statement imports Mathlib.",
+      "hypotheses": "Potential witnesses obey the same two defining requirements. The frozen proposition has no additional parameters or assumed existence.",
+      "nonvacuity": "The upstream defining equation supplies a witness and the upstream uniqueness theorem identifies every normalized solution with that witness.",
+      "quantifiers": "The existential uniqueness quantifier ranges over all integer formal power series, with exactly one witness for the normalized defining predicate.",
+      "scope_and_credit": "Existence and uniqueness make the series in the entry well defined. The separately posed question asks for that series to be assigned its radius.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the degree zero term is one and all higher degree terms vanish. Every strictly positive radius must be excluded for the assertion to hold.",
+      "clause": "convergence-radius",
+      "conclusion": "The least upper bound of the absolute summability set is zero. This expresses the exact radius claimed in the manuscript as a positive proposition to prove.",
+      "definitions": "The convergence set consists of real radii where the absolute value of each coefficient, embedded in the reals, is multiplied by that radius to its degree and the terms are summable.",
+      "dependencies": "Mathlib supplies real summability and least upper bounds. The equivalence with the radius of a complex power series uses the modulus of an integer coefficient times a complex power.",
+      "hypotheses": "The series tested is subject to the same formal normalization and quotient equation. The absolute summability test uses the modulus of a complex input as the real radius.",
+      "nonvacuity": "Existence of the defining series is explicitly required, and the absolute summability set includes zero, so the least upper bound is attached to a nonempty set.",
+      "quantifiers": "The radius conclusion covers every integer series satisfying the defining predicate. The set used for the supremum ranges over all nonnegative real radii.",
+      "scope_and_credit": "The second comment asks for an exact radius. The platform fixes zero as the proposed answer. The entry credits Hanna as author and displays the question without a separate byline.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "34f32e22095e1163be30620d8711fafef82e7999801e5514e652a3bb024cfd93",
+  "repository": "lean4human/L4H-20261211-235104-3680-HannaQuotientThetaSeriesConvergenceRadius",
+  "reviewer_operation": "site-review-TmG-GrExxqDl0RMZmf5MSNTg4DiyJU8Lp5Avc6LN9pQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question, the entry name and formula, the zero offset and initial term fix both the series and the quantity to determine. The manuscript and Lean preserve the integer coefficient ring, normalization, order of substitution and all positive square exponents. The exact zero value is the platform proof direction for the original determination question. The least upper bound clause captures absolute convergence over all nonnegative radii. The coefficient congruence and the equivalent composition reversion formulas are contextual material belonging to distinct claims or descriptions.",
+  "source_digest": "3d3c8559823a628bd7f13bde81ee19e076646432c6671cd4d196e9247fceb049",
+  "target_id": "proposition"
+}
