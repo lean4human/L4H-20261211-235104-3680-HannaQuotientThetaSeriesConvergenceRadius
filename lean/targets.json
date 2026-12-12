@@ -24,6 +24,30 @@
           "value": "确定由西塔函数商替换方程定义的整数幂级数的收敛半径。登记目标给出的精确值为零。"
         }
       },
+      "review": {
+        "boundary_cases": "Theta uses coefficient one at degree zero. At radius zero the constant term survives and every positive degree term vanishes. A radius of zero excludes every strictly positive radius from the absolute summability set.",
+        "correspondence": {
+          "conclusion": "The formal target requires a unique normalized series and asserts that the supremum of its nonnegative absolute summability radii is zero.",
+          "correspondence": "The coefficientwise theta description and formal inverse give the generating function of the entry. Absolute summability of the real modulus series determines the convergence radius of its complex interpretation.",
+          "definitions": "The object is an integer formal power series with constant coefficient one. Its formal quotient is substituted into that same series, and the theta coefficients are specified at zero, positive squares and all remaining degrees.",
+          "hypotheses": "The defining equation is formal and the denominator series has constant coefficient one. Its inverse exists and the quotient has vanishing constant coefficient.",
+          "reviewer": "site-review-TmG-GrExxqDl0RMZmf5MSNTg4DiyJU8Lp5Avc6LN9pQ",
+          "scope": "The exact convergence radius is the independent question posed in the second comment. The neighboring congruence and the product substitution of the related entry have separate targets.",
+          "source_statement": "The second comment asks for the radius of convergence of the generating function defined by the entry name and the first displayed formula."
+        },
+        "dependencies": "The target uses Mathlib for coefficient functions, the formal inverse, substitution, summability and least upper bounds. The fixed upstream results support the normalized definition and the separate residue conjecture.",
+        "domains": "Coefficients are integers and degrees are natural numbers including zero. Radii are nonnegative reals and the analytic interpretation uses complex inputs.",
+        "evidence": {
+          "audit_sha256": "e0a4dfc873345f9f68a9b97d21e43338de989513cb106f05bd0f4e4c2ea82c9c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "34f32e22095e1163be30620d8711fafef82e7999801e5514e652a3bb024cfd93"
+        },
+        "nonvacuity": "The target requires the existence of a normalized solution. The fixed upstream generating equation and uniqueness declarations support the defining series, and the real convergence set includes radius zero.",
+        "preparer": "site-publication-fc93b2ace09b0df75b7cf9835b7769690bde21e7",
+        "reviewer": "site-review-TmG-GrExxqDl0RMZmf5MSNTg4DiyJU8Lp5Avc6LN9pQ",
+        "source_sha256": "3d3c8559823a628bd7f13bde81ee19e076646432c6671cd4d196e9247fceb049",
+        "target_digest": "c6418812c7a80d2d8685af137048d1469f18c167d6d7caf222fd02694fd5fe55"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "fc93b2ace09b0df75b7cf9835b7769690bde21e7",
         "sha256": "3d3c8559823a628bd7f13bde81ee19e076646432c6671cd4d196e9247fceb049"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c6418812c7a80d2d8685af137048d1469f18c167d6d7caf222fd02694fd5fe55"
     }
   }
