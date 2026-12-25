@@ -1,8 +1,6 @@
 import Mathlib
 import Target
 
-namespace L4H3680
-
 private noncomputable def thetaPS : PowerSeries ℤ :=
   PowerSeries.mk fun n =>
     letI : Decidable (IsSquare n) := Classical.propDecidable (IsSquare n)
@@ -502,18 +500,17 @@ private lemma not_summable_of_pos (r : ℝ) (hr : 0 < r) :
     linarith
   linarith
 
-end L4H3680
 
 theorem wishpool_solution : wishpool_target_prop := by
-  refine ⟨⟨L4H3680.APS, L4H3680.APS_defines, fun A hA => L4H3680.defines_unique hA L4H3680.APS_defines⟩, ?_⟩
+  refine ⟨⟨APS, APS_defines, fun A hA => defines_unique hA APS_defines⟩, ?_⟩
   intro A hA
-  have hEq : A = L4H3680.APS := L4H3680.defines_unique hA L4H3680.APS_defines
+  have hEq : A = APS := defines_unique hA APS_defines
   rw [hEq]
   refine ⟨?_, ?_⟩
   · intro r hr
     by_contra hlt
     push Not at hlt
-    exact L4H3680.not_summable_of_pos r hlt hr.2
+    exact not_summable_of_pos r hlt hr.2
   · intro b hb
     apply hb
     refine ⟨le_rfl, ?_⟩
